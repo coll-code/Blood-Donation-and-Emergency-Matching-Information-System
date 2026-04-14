@@ -45,3 +45,48 @@ export const BLOOD_COMPATIBILITY: Record<BloodType, BloodType[]> = {
   [BloodType.OPositive]: [BloodType.OPositive, BloodType.ONegative],
   [BloodType.ONegative]: [BloodType.ONegative], // Universal donor
 };
+
+export const SISTER_HOSPITALS: SisterHospital[] = [
+  {
+    id: 'h1',
+    name: 'Kenyatta National Hospital',
+    location: 'Hospital Rd, Nairobi',
+    lat: -1.3011,
+    lng: 36.8073,
+    contactPerson: 'Dr. Alice Wanjiku',
+    phone: '+254 20 2726300',
+    inventory: [
+      { bloodType: BloodType.OPositive, quantityMl: 25000, status: 'EXCESS' },
+      { bloodType: BloodType.APositive, quantityMl: 12000, status: 'STABLE' },
+      { bloodType: BloodType.BNegative, quantityMl: 1500, status: 'CRITICAL' },
+    ]
+  },
+  {
+    id: 'h2',
+    name: 'The Nairobi Hospital',
+    location: 'Argwings Kodhek Rd, Nairobi',
+    lat: -1.2965,
+    lng: 36.8035,
+    contactPerson: 'Dr. Mark Kamau',
+    phone: '+254 703 082000',
+    inventory: [
+      { bloodType: BloodType.ABPositive, quantityMl: 8000, status: 'EXCESS' },
+      { bloodType: BloodType.ONegative, quantityMl: 2000, status: 'CRITICAL' },
+      { bloodType: BloodType.BPositive, quantityMl: 10000, status: 'STABLE' },
+    ]
+  },
+  {
+    id: 'h3',
+    name: 'Aga Khan University Hospital',
+    location: '3rd Parklands Ave, Nairobi',
+    lat: -1.2611,
+    lng: 36.8219,
+    contactPerson: 'Nurse Sarah Hassan',
+    phone: '+254 20 3662000',
+    inventory: [
+      { bloodType: BloodType.ANegative, quantityMl: 500, status: 'CRITICAL' },
+      { bloodType: BloodType.OPositive, quantityMl: 15000, status: 'STABLE' },
+      { bloodType: BloodType.ABNegative, quantityMl: 3000, status: 'EXCESS' },
+    ]
+  }
+];

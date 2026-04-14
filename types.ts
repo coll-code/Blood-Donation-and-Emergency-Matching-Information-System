@@ -66,3 +66,28 @@ export interface StockHistory {
   date: string;
   [key: string]: string | number;
 }
+
+export interface SisterHospital {
+  id: string;
+  name: string;
+  location: string;
+  lat: number;
+  lng: number;
+  contactPerson: string;
+  phone: string;
+  inventory: {
+    bloodType: BloodType;
+    quantityMl: number;
+    status: 'EXCESS' | 'STABLE' | 'CRITICAL';
+  }[];
+}
+
+export interface TransferRequest {
+  id: string;
+  fromHospitalId: string;
+  toHospitalId: string;
+  bloodType: BloodType;
+  quantityMl: number;
+  status: 'PENDING' | 'APPROVED' | 'REJECTED' | 'COMPLETED';
+  timestamp: string;
+}

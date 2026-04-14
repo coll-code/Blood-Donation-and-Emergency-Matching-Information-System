@@ -18,6 +18,8 @@ import Donors from './components/Donors';
 import Usage from './components/Usage';
 import Reports from './components/Reports';
 import DonorOutreach from './components/DonorOutreach';
+import DonorRegistration from './components/DonorRegistration';
+import SisterHospitals from './components/SisterHospitals';
 import Login from './components/Login';
 import Sidebar from './components/Sidebar';
 
@@ -62,6 +64,10 @@ const App: React.FC = () => {
 
   const handleLogin = (user: User) => setCurrentUser(user);
   const handleLogout = () => setCurrentUser(null);
+
+  const registerDonor = (donor: Donor) => {
+    setDonors(prev => [donor, ...prev]);
+  };
 
   const registerUsage = (type: BloodType, amount: number, patientId: string, customDate?: string) => {
     setInventory(prev => prev.map(item => {
@@ -177,10 +183,18 @@ const App: React.FC = () => {
               />
             } />
             <Route path="/inventory" element={<Inventory inventory={inventory} addStock={addStock} updateThreshold={updateThreshold} isAdmin={currentUser.role === UserRole.ADMIN} />} />
-            <Route path="/donors" element={<Donors donors={donors} setDonors={setDonors} />} />
+            <Route path="/donors" element={<Donors donors={donors} setDonors={setDonors} isAdmin={currentUser.role === UserRole.ADMIN} />} />
             <Route path="/outreach" element={<DonorOutreach inventory={inventory} donors={donors} notificationLogs={notificationLogs} onInitiateBroadcast={initiateBroadcast} />} />
+            <Route path="/register-donor" element={
+              currentUser.role === UserRole.ADMIN ? (
+                <DonorRegistration onRegister={registerDonor} />
+              ) : (
+                <Navigate to="/" />
+              )
+            } />
             <Route path="/usage" element={<Usage inventory={inventory} registerUsage={registerUsage} currentStaffName={currentUser.name} />} />
             <Route path="/reports" element={<Reports usageLogs={usageLogs} notificationLogs={notificationLogs} />} />
+            <Route path="/sister-hospitals" element={<SisterHospitals />} />
             <Route path="*" element={<Navigate to="/" />} />
           </Routes>
         </main>
